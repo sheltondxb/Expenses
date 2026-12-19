@@ -1,9 +1,1 @@
-{
-  "name": "Smart Expense Manager",
-  "short_name": "Expenses",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "icons": []
-}
+{"name":"Smart Expense Manager","short_name":"Expenses","start_url":"./","display":"standalone","background_color":"#101827","theme_color":"#101827","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}

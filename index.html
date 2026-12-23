@@ -24,11 +24,52 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .sheet h3{margin:0 0 12px;font-size:17px}
 details summary{cursor:pointer;font-size:13px}
 .formactions .iconbtn{padding:10px 14px}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon-192.png"><script>if(navigator.standalone)document.documentElement.classList.add("ios-standalone");if("serviceWorker" in navigator){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js");navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)location.reload();had=true})}navigator.storage&&navigator.storage.persist&&navigator.storage.persist();</script></head>
+:root{--strip:#101827}[data-theme=light]{--strip:#101827}
+[data-theme=green]{--bg:#040706;--panel:#0b1210;--panel2:#121c18;--text:#eef6f1;--muted:#8da398;--line:#1c2b24;--accent:#10914f;--red:#ff6f7d;--yellow:#e6c46a;--blue:#6fb1ff;--shadow:0 12px 34px #0006;--strip:#040706}
+body::before{background:var(--strip)}
+[data-theme=green] .btn.primary,[data-theme=green] .tabs button.active{color:#fff}
+[data-theme=green] .chartbar{background:linear-gradient(180deg,#17a862,#0a6b3a)}
+[data-theme=green] .bottom button[data-page=add] strong{color:#fff}
+.logo{background:none!important;overflow:hidden;padding:0}
+.logo img{width:100%;height:100%;display:block}
+.ver{font-size:10px;font-weight:600;color:var(--muted);margin-left:4px;white-space:nowrap}
+.iconbtn svg{display:block}
+body{padding-bottom:104px}
+.bottom{padding-top:12px}
+.bottom button{font-size:12px;gap:4px;min-width:60px}
+.bottom button strong{display:grid;place-items:center;height:28px;font-size:0}
+.bottom button strong svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bottom button[data-page=add] strong{width:66px;height:66px;margin-top:-36px}
+.bottom button[data-page=add] strong svg{width:32px;height:32px;stroke-width:2.6}
+.field{min-width:0}.field>*{min-width:0}
+input,select{min-height:46px}
+input[type=checkbox]{min-height:0}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;text-align:left;line-height:1.2}
+input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+input[type=date]::-webkit-calendar-picker-indicator{margin:0}
+.pv{position:fixed;inset:0;background:var(--bg);z-index:120;display:none;flex-direction:column}
+.pv.show{display:flex}
+.ios-standalone .pv{padding-top:max(env(safe-area-inset-top),59px)}
+.pvbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+.pvscroll{overflow:auto;flex:1;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
+.paper{background:#fff;color:#111;border-radius:10px;padding:12px;max-width:820px;margin:auto}
+.pvhead{background:#17202f;color:#fff;border-radius:8px;padding:14px;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pvhead small{opacity:.75}
+.paper h4{margin:18px 0 8px;font-size:14px;color:#17202f}
+.pvwrap{overflow-x:auto;margin-top:12px}.paper h4+.pvwrap{margin-top:0}
+.pvt{border-collapse:collapse;width:100%;font-size:11px}
+.pvt th{background:#17202f;color:#fff;font-weight:700}
+.pvt td{border:1px solid #d6dbe2;padding:5px;word-break:normal;overflow-wrap:normal}.pvt th{padding:6px 5px}
+.pvt tbody tr:nth-child(even){background:#f6f8fa}
+.pvt tr.tot td{background:#e6edf4;font-weight:700}
+.pvhead>div:last-child{white-space:nowrap}
+@media(max-width:420px){.stat .value{font-size:18px}}
+.pvt.wide{font-size:10px}.pvt.wide td,.pvt.wide th{padding:4px 3px}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><script>if(navigator.standalone)document.documentElement.classList.add("ios-standalone");if("serviceWorker" in navigator){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js");navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)location.reload();had=true})}navigator.storage&&navigator.storage.persist&&navigator.storage.persist();</script></head>
 <body><div class="app">
-<header class="top"><div class="brand"><div class="logo">↗</div><div><h1>Smart Expense Manager</h1><small id="todayLine">Your money, clearly managed</small></div></div><div class="actions"><button class="iconbtn" id="themeBtn" title="Toggle theme">☼</button><button class="btn primary" onclick="showPage('add')">＋ Add</button></div></header>
+<header class="top"><div class="brand"><div class="logo"><img src="icon-192.png" alt=""></div><div><h1>Smart Expense Manager <span class="ver" id="verTag">v5</span></h1><small id="todayLine">Your money, clearly managed</small></div></div><div class="actions"><button class="iconbtn" id="themeBtn" title="Change theme" aria-label="Change theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
 <nav class="tabs no-print" id="tabs"><button class="active" data-page="dashboard">Dashboard</button><button data-page="transactions">Transactions</button><button data-page="add">＋ Add entry</button><button data-page="budgets">Budgets</button><button data-page="loans">Loans</button><button data-page="reports">Reports</button><button data-page="planning">Planning</button><button data-page="settings">Settings</button></nav>
-<section id="dashboard" class="page active"><div class="heading"><div><h2>Overview</h2><div class="muted" id="dashDate"></div></div><span class="pill">LKR · Local device · v4</span></div>
+<section id="dashboard" class="page active"><div class="heading"><div><h2>Financial Summary</h2><div class="muted" id="dashDate"></div></div></div>
 <div class="grid"><div class="card stat"><div class="label">Spent this month</div><div class="value negative" id="mSpent">Rs 0</div><small class="muted">Expenses</small></div><div class="card stat"><div class="label">Income this month</div><div class="value positive" id="mIncome">Rs 0</div><small class="muted" id="mIncomeAll">Income</small></div><div class="card stat"><div class="label">Available balance</div><div class="value" id="balance">Rs 0</div><small class="muted">Across tracked accounts</small></div><div class="card stat"><div class="label">Budget remaining</div><div class="value" id="remaining">Rs 0</div><small class="muted" id="remainingNote">Active budgets</small></div></div>
 <div class="grid" style="margin-top:12px"><div class="card stat" onclick="showPage('loans')"><div class="label">Loans to receive</div><div class="value positive" id="loanRecv">Rs 0</div><small class="muted">Money others owe you</small></div><div class="card stat" onclick="showPage('loans')"><div class="label">Loans you owe</div><div class="value negative" id="loanOwe">Rs 0</div><small class="muted" id="loanOver">None overdue</small></div></div>
 <div class="two"><div class="card"><h3>Spending this month</h3><div id="monthChart" class="chart"></div><div class="muted" style="font-size:11px">Daily expense totals · current month</div></div><div class="card"><h3>Spending by category</h3><div id="categorySummary"></div></div></div>
@@ -41,23 +82,24 @@ details summary{cursor:pointer;font-size:13px}
 <div class="grid"><div class="card stat"><div class="label">You will receive</div><div class="value positive" id="lRecv">Rs 0</div><small class="muted">Lent to others</small></div><div class="card stat"><div class="label">You owe</div><div class="value negative" id="lOwe">Rs 0</div><small class="muted" id="lOver">None overdue</small></div></div>
 <div class="card" style="margin-top:12px"><h3 id="loanFormTitle">Add a loan</h3><form id="loanForm" class="formgrid"><input type="hidden" id="loanId"><div class="field full"><label>Type</label><select id="loanKind"><option value="lent">I lent money (they owe me)</option><option value="borrowed">I borrowed money (I owe them)</option></select></div><div class="field"><label>Person</label><input id="loanPerson" required placeholder="Name"></div><div class="field"><label>Amount (LKR)</label><input id="loanAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Date</label><input id="loanDate" type="date" required></div><div class="field"><label>Due date (optional)</label><input id="loanDue" type="date"></div><div class="field"><label>Account</label><select id="loanAccount"></select></div><div class="field"><label>Note (optional)</label><input id="loanNote" placeholder="Reason, agreement..."></div><div class="field full formactions"><button class="btn primary">Save loan</button><button type="button" class="btn hidden" id="loanCancel" onclick="resetLoanForm()">Cancel edit</button></div></form><div class="notice" style="margin-top:12px">Loans change your account balance, but they are not counted as income or expenses. No interest is calculated.</div></div>
 <div class="tabs" style="margin-top:12px"><button class="active" data-lv="lent" onclick="setLoanView('lent')">Lent (owed to me)</button><button data-lv="borrowed" onclick="setLoanView('borrowed')">Borrowed (I owe)</button></div><div id="loanList" class="list"></div></section>
-<section id="reports" class="page"><div class="heading"><div><h2>Reports & analytics</h2><div class="muted">Understand where your money goes</div></div><button class="btn primary no-print" onclick="reportPDF()">Save PDF</button></div><div class="card no-print"><div class="filters"><select id="reportPeriod"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="annual">Annually</option><option value="custom">Custom date range</option></select><input id="reportStart" type="date" class="hidden"><input id="reportEnd" type="date" class="hidden"><button class="btn" onclick="renderReports()">Apply</button><button class="btn" onclick="exportCSV()">Export CSV</button></div></div><div class="grid" style="margin-top:12px"><div class="card stat"><div class="label">Income</div><div class="value positive" id="rIncome">Rs 0</div></div><div class="card stat"><div class="label">Expenses</div><div class="value negative" id="rExpense">Rs 0</div></div><div class="card stat"><div class="label">Net</div><div class="value" id="rNet">Rs 0</div></div><div class="card stat"><div class="label">Transactions</div><div class="value" id="rCount">0</div></div></div><div class="two"><div class="card"><h3>Category breakdown</h3><div id="reportCats"></div></div><div class="card"><h3>Income vs expenses</h3><div id="incomeExpense"></div></div></div><div class="card" style="margin-top:12px"><h3>Report transactions</h3><div id="reportRows" class="list"></div></div></section>
+<section id="reports" class="page"><div class="heading"><div><h2>Reports & analytics</h2><div class="muted">Understand where your money goes</div></div><div class="formactions no-print"><button class="btn" onclick="previewPDF()">Preview</button><button class="btn primary" onclick="reportPDF()">Save PDF</button></div></div><div class="card no-print"><div class="filters"><select id="reportPeriod"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="annual">Annually</option><option value="custom">Custom date range</option></select><input id="reportStart" type="date" class="hidden"><input id="reportEnd" type="date" class="hidden"><button class="btn" onclick="renderReports()">Apply</button><button class="btn" onclick="exportCSV()">Export CSV</button></div></div><div class="grid" style="margin-top:12px"><div class="card stat"><div class="label">Income</div><div class="value positive" id="rIncome">Rs 0</div></div><div class="card stat"><div class="label">Expenses</div><div class="value negative" id="rExpense">Rs 0</div></div><div class="card stat"><div class="label">Net</div><div class="value" id="rNet">Rs 0</div></div><div class="card stat"><div class="label">Transactions</div><div class="value" id="rCount">0</div></div></div><div class="two"><div class="card"><h3>Category breakdown</h3><div id="reportCats"></div></div><div class="card"><h3>Income vs expenses</h3><div id="incomeExpense"></div></div></div><div class="card" style="margin-top:12px"><h3>Report transactions</h3><div id="reportRows" class="list"></div></div></section>
 <section id="planning" class="page"><div class="heading"><div><h2>Financial planning</h2><div class="muted">Savings, recurring payments and liabilities</div></div></div><div class="two"><div class="card"><h3>Savings goal</h3><form id="goalForm" class="formgrid"><div class="field full"><label>Goal name</label><input id="goalName" required placeholder="Emergency fund"></div><div class="field"><label>Target (LKR)</label><input id="goalTarget" type="number" min="1" required></div><div class="field"><label>Saved so far (LKR)</label><input id="goalSaved" type="number" min="0" value="0"></div><div class="field full"><button class="btn primary">Add goal</button></div></form><div id="goalList" style="margin-top:12px"></div></div><div class="card"><h3>Recurring payments / income</h3><form id="recForm" class="formgrid"><div class="field full"><label>Description</label><input id="recName" required placeholder="Rent, salary, subscription"></div><div class="field"><label>Amount (LKR)</label><input id="recAmount" type="number" min="1" required></div><div class="field"><label>Frequency</label><select id="recFreq"><option>Weekly</option><option selected>Monthly</option><option>Annually</option></select></div><div class="field"><label>Next due date</label><input id="recDate" type="date" required></div><div class="field"><label>Type</label><select id="recType"><option value="expense">Expense</option><option value="income">Income</option></select></div><div class="field full"><button class="btn primary">Add reminder</button></div></form><div id="recList" style="margin-top:12px"></div></div></div><div class="card" style="margin-top:12px"><h3>Accounts & wallets</h3><form id="accountForm" class="filters"><input id="newAccount" placeholder="New account name" required><button class="btn primary">Add account</button></form><div id="accountList"></div></div></section>
 <section id="settings" class="page"><div class="heading"><div><h2>Settings & data</h2><div class="muted">Your records stay on this phone</div></div></div>
-<div class="card"><h3>Appearance</h3><div class="filters"><select id="themeSelect"><option value="dark">Dark theme</option><option value="light">Light theme</option><option value="system">Use device setting</option></select></div></div>
-<div class="card" style="margin-top:12px"><h3>📍 Where is my data stored?</h3><p style="margin-top:0">Everything you enter (transactions, budgets, loans, categories, receipt photos) is saved <b>only on this phone</b>, in this app's private browser storage (IndexedDB). It is never uploaded to GitHub or any server, and nobody else can see it.</p><ul class="muted" style="padding-left:18px;line-height:1.6"><li>The app works with <b>no internet</b>. The internet is only used to download app updates.</li><li>Data does <b>not sync</b> between phones. Each phone and each browser has its own records.</li><li>On iPhone, the Home Screen app and Safari keep separate data. On Android, the installed app and Chrome share the same data.</li><li>Data can be lost if you delete the app, clear browser or website data, or reset the phone. <b>Save a backup regularly.</b></li><li>To move data to another phone: save a backup, send the file, then use Restore backup there.</li></ul><div class="notice" id="storageInfo">Checking…</div></div>
-<div class="card" style="margin-top:12px"><h3>Backup and restore</h3><p class="muted" style="margin-top:0">A backup file contains everything in the app. On iPhone choose Save to Files (iCloud Drive). On Android choose Downloads or Google Drive.</p><div class="formactions"><button class="btn primary" onclick="backupJSON()">Save backup</button><label class="btn">Restore backup<input type="file" id="restoreFile" accept="application/json,.json" hidden></label><button class="btn" onclick="exportCSV()">Export CSV</button></div><div class="muted" id="lastBackup" style="margin-top:12px"></div></div>
+<div class="card"><h3>General</h3><div class="field" style="margin-bottom:12px"><label>Theme</label><select id="themeSelect"><option value="green">Black & Green</option><option value="dark">Midnight Blue</option><option value="light">Light</option><option value="system">Use device setting</option></select></div><div class="row"><span class="muted">Currency</span><b>LKR · Sri Lankan Rupee</b></div></div>
+<div class="card" style="margin-top:12px"><h3>Where is my data stored?</h3><ul style="padding-left:18px;line-height:1.7;margin:0 0 12px"><li>Only on this phone. Nothing is uploaded or shared.</li><li>Works offline. Internet is only used for app updates.</li><li>No sync between phones. Each phone keeps its own records.</li><li>Deleting the app or clearing browser data erases it. Keep a backup.</li></ul><div class="notice" id="storageInfo">Checking…</div></div>
+<div class="card" style="margin-top:12px"><h3>Backup and restore</h3><p class="muted" style="margin-top:0">Saves all your data to a file. Keep it in Files / iCloud (iPhone) or Downloads / Drive (Android).</p><div class="formactions"><button class="btn primary" onclick="backupJSON()">Save backup</button><label class="btn">Restore backup<input type="file" id="restoreFile" accept="application/json,.json" hidden></label><button class="btn" onclick="exportCSV()">Export CSV</button></div><div class="muted" id="lastBackup" style="margin-top:12px"></div></div>
 <div class="card" style="margin-top:12px"><h3>Categories</h3><form id="categoryForm" class="filters"><input id="newCatIcon" style="width:65px" value="✨" maxlength="4"><input id="newCatName" placeholder="Category name" required><select id="newCatKind"><option value="expense">Expense</option><option value="income">Income</option><option value="both">Both</option></select><input id="newCatColor" type="color" value="#78e0b5" style="width:55px;padding:4px"><button class="btn primary">Add category</button></form><div id="catManage"></div></div>
-<div class="card" style="margin-top:12px"><h3>Install, share & update</h3><ul class="muted" style="padding-left:18px;line-height:1.6;margin-top:0"><li><b>iPhone:</b> open the link in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open the link in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen).</li><li>Updates download automatically when the app is opened with internet.</li></ul><div class="notice" style="margin-bottom:12px">App link: <b id="shareLink"></b></div><div class="formactions"><button class="btn primary hidden" id="installBtn">Install app</button><button class="btn" id="shareBtn">Share app link</button><button class="btn" id="updBtn">Check for updates</button></div><div class="muted" id="appVer" style="margin-top:12px"></div></div>
+<div class="card" style="margin-top:12px"><h3>Install, share & update</h3><ul class="muted" style="padding-left:18px;line-height:1.7;margin-top:0"><li><b>iPhone:</b> Safari → Share → Add to Home Screen</li><li><b>Android:</b> Chrome → ⋮ menu → Install app</li></ul><div class="formactions"><button class="btn primary hidden" id="installBtn">Install app</button><button class="btn" id="shareBtn">Share app link</button><button class="btn" id="updBtn">Check for updates</button></div><div class="muted" id="appVer" style="margin-top:12px"></div></div>
 <div class="card" style="margin-top:12px"><h3>Danger zone</h3><button class="btn danger" onclick="clearAll()">Delete all local data</button></div></section>
-</div><div class="bottom no-print"><div class="bottominner"><button class="active" data-page="dashboard"><strong>⌂</strong>Home</button><button data-page="transactions"><strong>▤</strong>History</button><button data-page="add"><strong>＋</strong>Add</button><button data-page="reports"><strong>▥</strong>Reports</button><button data-page="settings"><strong>⚙</strong>Settings</button></div></div>
+</div><div class="bottom no-print"><div class="bottominner"><button class="active" data-page="dashboard"><strong><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></strong>Home</button><button data-page="transactions"><strong><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></strong>History</button><button data-page="add"><strong><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></strong>Add</button><button data-page="reports"><strong><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-8"/></svg></strong>Reports</button><button data-page="settings"><strong><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></strong>Settings</button></div></div>
+<div class="pv" id="pv"><div class="pvbar"><button class="btn" onclick="closePreview()">✕ Close</button><b>PDF preview</b><button class="btn primary" onclick="reportPDF()">Save PDF</button></div><div class="pvscroll" id="pvScroll"><div class="paper" id="pvBody"></div></div></div>
 <div class="ovl" id="ovl"><div class="sheet" id="sheet"></div></div>
 <script>
 const DB='smart-expense-manager-v1', STORE='state';
 const defaults={transactions:[],categories:[{id:'food',name:'Food',icon:'🍽️',color:'#f6c96b'},{id:'transport',name:'Transport',icon:'🚗',color:'#80b8ff'},{id:'housing',name:'Housing',icon:'🏠',color:'#b59cff'},{id:'shopping',name:'Shopping',icon:'🛍️',color:'#ff9dba'},{id:'health',name:'Health',icon:'💊',color:'#78e0b5'},{id:'education',name:'Education',icon:'📚',color:'#e6a66d'},{id:'utilities',name:'Utilities',icon:'💡',color:'#82d9d1'},{id:'entertainment',name:'Entertainment',icon:'🎬',color:'#c4a5ff'},{id:'other',name:'Other',icon:'✨',color:'#9aabc0'}],accounts:[{id:'cash',name:'Cash'},{id:'bank',name:'Bank account'}],budgets:[],goals:[],recurring:[],theme:'dark'};
 let state;
 const INCOME_CATS=[{id:'salary',name:'Salary',icon:'💼',color:'#78e0b5',kind:'income'},{id:'business',name:'Business',icon:'🏪',color:'#80b8ff',kind:'income'},{id:'gift',name:'Gift',icon:'🎁',color:'#ff9dba',kind:'income'},{id:'interest',name:'Interest',icon:'🏦',color:'#f6c96b',kind:'income'},{id:'otherincome',name:'Other income',icon:'✨',color:'#9aabc0',kind:'income'}];
-defaults.categories.forEach(c=>c.kind='expense');defaults.categories.push(...INCOME_CATS.map(c=>({...c})));defaults.loans=[];defaults.migrated=2;
+defaults.categories.forEach(c=>c.kind='expense');defaults.categories.push(...INCOME_CATS.map(c=>({...c})));defaults.loans=[];defaults.migrated=3;defaults.theme='green';
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function load(){let s=null;try{let db=await openDB();s=await new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).get('main');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});db.close()}catch(e){try{s=JSON.parse(localStorage.getItem(DB)||'null')}catch(_){}}state=normalize(s);save();applyTheme();refresh()}
 async function save(){try{let db=await openDB();await new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'main');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close()}catch(e){localStorage.setItem(DB,JSON.stringify(state))}}
@@ -69,8 +111,8 @@ function sum(arr,type){return arr.filter(t=>t.type===type).reduce((a,t)=>a+Numbe
 function monthTx(){let m=today().slice(0,7);return state.transactions.filter(t=>t.date?.startsWith(m))}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='reports')renderReports();if(p==='budgets')renderBudgets();if(p==='planning')renderPlanning();window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function applyTheme(){let t=state.theme==='system'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):state.theme;document.documentElement.dataset.theme=t;$('themeSelect').value=state.theme}
-$('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();applyTheme()};
+function applyTheme(){let t=state.theme==='system'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'green'):state.theme;if(!['green','dark','light'].includes(t))t='green';document.documentElement.dataset.theme=t;$('themeSelect').value=state.theme;let m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--strip').trim()||'#101827'}
+$('themeBtn').onclick=()=>{let o=['green','dark','light'],i=o.indexOf(state.theme);state.theme=o[(i+1)%o.length];save();applyTheme()};
 $('themeSelect').onchange=e=>{state.theme=e.target.value;save();applyTheme()};
 function fillSelects(){let opts=state.categories.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('');fillCat();$('filterCat').innerHTML='<option value="">All categories</option>'+opts;$('budgetCategory').innerHTML='<option value="">All categories</option>'+opts;let ac=state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');$('account').innerHTML=ac;$('toAccount').innerHTML=ac;$('loanAccount').innerHTML=ac}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -99,10 +141,45 @@ function backupJSON(){state.lastBackup=new Date().toISOString();save();let blob=
 $('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!Array.isArray(x.categories))throw Error();if(!confirm('Replace current local data with this backup?'))return;state=normalize(x);delete state.backupCreated;delete state.app;await save();refresh();alert('Backup restored.')}catch(err){alert('That backup file is not valid.')}e.target.value=''};
 function exportCSV(){let rows=[['Date','Type','Title','Amount LKR','Category','Account','Payment method','Notes'],...state.transactions.map(t=>[t.date,t.type,t.title,t.amount,cat(t.category).name,account(t.account),t.method,t.notes])];let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'expenses-'+today()+'.csv')}
 
-function reportPDF(){
- let {start,end}=rangeForReport();if(!start||!end){alert('Choose a start and end date first.');return}
+const RPT_GR=[0.03,0.5,0.35],RPT_RD=[0.8,0.2,0.27];
+function reportModel(){
+ let {start,end}=rangeForReport();if(!start||!end){alert('Choose a start and end date first.');return null}
  let arr=state.transactions.filter(t=>t.date>=start&&t.date<=end).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0)),inc=sum(arr,'income'),ex=sum(arr,'expense');
- const W=595,H=842,M=36,CW=W-2*M,DK=[0.09,0.13,0.2],GR=[0.03,0.5,0.35],RD=[0.8,0.2,0.27];
+ const CW=523,GR=RPT_GR,RD=RPT_RD,S=[];
+ const clean=s=>String(s==null?'':s).replace(/[\u00a0\u202f]/g,' ').trim();
+ const m=v=>clean(money(v)),cell=(v,c)=>({t:m(v),c});
+ const add=(title,cols,rows,tot)=>S.push({title,cols,rows,tot});
+ let days=Math.max(1,Math.round((new Date(end+'T00:00:00')-new Date(start+'T00:00:00'))/864e5)+1);
+ add(null,[{h:'Summary',w:330},{h:'Amount',w:CW-330,a:'r'}],[
+  ['Total income',cell(inc,GR)],['Total expenses',cell(ex,RD)],['Net (income - expenses)',cell(inc-ex,inc-ex>=0?GR:RD)],
+  ['Number of transactions',String(arr.length)],['Average spending per day',m(ex/days)]]);
+ const grp=type=>{let g={};arr.filter(t=>t.type===type).forEach(t=>{let o=g[t.category]||(g[t.category]={v:0,n:0});o.v+=Number(t.amount);o.n++});return Object.entries(g).sort((a,b)=>b[1].v-a[1].v)};
+ const catTable=(title,type,total,clr)=>{let rows=grp(type);if(!rows.length){if(type==='expense')add(title,[{h:'Category',w:CW}],[['No expenses in this period.']]);return}
+  add(title,[{h:'Category',w:230},{h:'Transactions',w:90,a:'r'},{h:'Amount',w:110,a:'r'},{h:'% of total',w:CW-430,a:'r'}],
+   rows.map(([id,o])=>[cat(id).name,String(o.n),cell(o.v,clr),(total?Math.round(o.v/total*100):0)+'%']),
+   ['Total',String(rows.reduce((a,[,o])=>a+o.n,0)),m(total),'100%'])};
+ catTable('Expenses by category','expense',ex,RD);
+ catTable('Income by category','income',inc,GR);
+ let bud=state.budgets.map(b=>({b,r:budgetRange(b)})).filter(x=>x.r.start<=end&&x.r.end>=start);
+ if(bud.length)add('Budgets in this period',[{h:'Budget',w:105},{h:'Category',w:75},{h:'Period',w:148},{h:'Budget',w:65,a:'r'},{h:'Spent',w:65,a:'r'},{h:'Left',w:65,a:'r'}],
+  bud.map(({b,r})=>{let u=budgetUsed(b,r);return[b.name,b.category?cat(b.category).name:'All',r.start===r.end?r.start:r.start+' to '+r.end,m(b.amount),m(u),cell(b.amount-u,b.amount-u>=0?GR:RD)]}));
+ let loans=state.loans.filter(l=>loanLeft(l)>0);
+ if(loans.length)add('Open loans (as of today)',[{h:'Person',w:120},{h:'Type',w:90},{h:'Total',w:80,a:'r'},{h:'Paid',w:80,a:'r'},{h:'Remaining',w:80,a:'r'},{h:'Due date',w:73}],
+  loans.map(l=>[l.person,l.kind==='lent'?'Lent (to receive)':'Borrowed (to pay)',m(l.amount),m(loanPaid(l)),cell(loanLeft(l),l.kind==='lent'?GR:RD),l.due||'-']));
+ add('Transactions',[{h:'Date',w:62},{h:'Details',w:150},{h:'Category',w:100},{h:'Account',w:80},{h:'Type',w:45},{h:'Amount',w:86,a:'r'}],
+  arr.length?arr.map(t=>[t.date,t.title,t.type==='transfer'?'Transfer':cat(t.category).name,account(t.account),t.type==='income'?'Income':t.type==='expense'?'Expense':'Transfer',
+   t.type==='income'?cell(t.amount,GR):t.type==='expense'?{t:'-'+m(t.amount),c:RD}:m(t.amount)]):[['','No transactions in this period.','','','','']]);
+ return{start,end,sections:S}}
+function previewPDF(){let R=reportModel();if(!R)return;
+ const css=c=>c?'color:rgb('+c.map(v=>Math.round(v*255)).join(',')+')':'',al=c=>'text-align:'+(c.a==='r'?'right':'left');
+ const td=(x,c)=>{let o=typeof x==='object'&&x!==null;return `<td style="${al(c)};${c.a==='r'?'white-space:nowrap;':''}${o?css(x.c):''}">${esc(String(o?x.t:x).replace(/(\d{4})-(\d\d)-(\d\d)/g,'$1\u2011$2\u2011$3'))}</td>`};
+ let h=`<div class="pvhead"><div><b style="font-size:16px">Smart Expense Manager</b><br><small>Financial report</small></div><div style="text-align:right"><b>${R.start} to ${R.end}</b><br><small>Generated ${today()}</small></div></div>`;
+ R.sections.forEach(s=>{h+=(s.title?`<h4>${esc(s.title)}</h4>`:'<div style="height:12px"></div>')+`<div class="pvwrap"><table class="pvt${s.cols.length>=6?' wide':''}"><thead><tr>${s.cols.map(c=>`<th style="${al(c)}">${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>'<tr>'+r.map((x,j)=>td(x,s.cols[j]||{})).join('')+'</tr>').join('')}${s.tot?'<tr class="tot">'+s.tot.map((x,j)=>td(x,s.cols[j])).join('')+'</tr>':''}</tbody></table></div>`});
+ $('pvBody').innerHTML=h;$('pv').classList.add('show');$('pvScroll').scrollTop=0}
+function closePreview(){$('pv').classList.remove('show')}
+function reportPDF(){
+ let R=reportModel();if(!R)return;let {start,end}=R;
+ const W=595,H=842,M=36,CW=W-2*M,DK=[0.09,0.13,0.2];
  const clean=s=>String(s==null?'':s).replace(/[\u00a0\u202f]/g,' ').replace(/[^\x20-\x7E]/g,'').trim();
  const cwid=(s,sz,b)=>{let w=0;for(const ch of s)w+=/[0-9]/.test(ch)?556:/[ .,:;!|]/.test(ch)?278:/[il]/.test(ch)?222:/[jtfr]/.test(ch)?300:/[mwMW]/.test(ch)?833:/[A-Z]/.test(ch)?667:ch==='-'?333:ch==='+'?584:ch==='%'?889:/[()]/.test(ch)?333:500;return w/1000*sz*(b?1.06:1)};
  const fit=(s,mw,sz,b)=>{s=clean(s);if(cwid(s,sz,b)<=mw)return s;while(s.length>1&&cwid(s+'..',sz,b)>mw)s=s.slice(0,-1);return s+'..'};
@@ -115,40 +192,20 @@ function reportPDF(){
   const RH=17,HH=19;
   if(y-(title?30:0)-HH-RH*2<M+30)np();
   if(title){y-=6;txt(M,y-10,title,12,true,DK);y-=24}
-  const head=()=>{let x=M;rect(M,y-HH,CW,HH,DK);cols.forEach(c=>{txt(c.a==='r'?x+c.w-5-cwid(c.h,9,true):x+5,y-HH+6,c.h,9,true,[1,1,1]);x+=c.w});y-=HH};
+  const head=()=>{let x=M;rect(M,y-HH,CW,HH,DK);cols.forEach(c=>{txt(c.a==='r'?x+c.w-5-cwid(clean(c.h),9,true):x+5,y-HH+6,c.h,9,true,[1,1,1]);x+=c.w});y-=HH};
   head();
   rows.concat(tot?[tot]:[]).forEach((r,i)=>{
    if(y-RH<M+30){np();head()}
    let isT=tot&&r===tot,x=M;
    rect(M,y-RH,CW,RH,isT?[0.9,0.93,0.96]:(i%2?[0.965,0.972,0.98]:[1,1,1]));
-   cols.forEach((c,j)=>{let cell=r[j],obj=typeof cell==='object'&&cell!==null,t=obj?cell.t:cell,s=fit(t,c.w-10,9,isT),tx=c.a==='r'?x+c.w-5-cwid(s,9,isT):x+5;txt(tx,y-RH+5.5,s,9,isT,obj?cell.c:null);rect(x,y-RH,c.w,RH,null,[0.8,0.83,0.87]);x+=c.w});
+   cols.forEach((c,j)=>{let cl=r[j],obj=typeof cl==='object'&&cl!==null,t=obj?cl.t:cl,s=fit(t,c.w-10,9,isT),tx=c.a==='r'?x+c.w-5-cwid(s,9,isT):x+5;txt(tx,y-RH+5.5,s,9,isT,obj?cl.c:null);rect(x,y-RH,c.w,RH,null,[0.8,0.83,0.87]);x+=c.w});
    y-=RH});
   y-=14};
- const m=v=>clean(money(v)),cell=(v,c)=>({t:m(v),c});
  np();
  rect(0,H-78,W,78,DK);txt(M,H-40,'Smart Expense Manager',20,true,[1,1,1]);txt(M,H-60,'Financial report',11,false,[0.6,0.9,0.75]);
  let pr=start+' to '+end,gen='Generated '+today();txt(W-M-cwid(pr,11,true),H-40,pr,11,true,[1,1,1]);txt(W-M-cwid(gen,9,false),H-60,gen,9,false,[0.8,0.85,0.9]);
  y=H-78-22;
- let days=Math.max(1,Math.round((new Date(end+'T00:00:00')-new Date(start+'T00:00:00'))/864e5)+1);
- table(null,[{h:'Summary',w:330},{h:'Amount',w:CW-330,a:'r'}],[
-  ['Total income',cell(inc,GR)],['Total expenses',cell(ex,RD)],['Net (income - expenses)',cell(inc-ex,inc-ex>=0?GR:RD)],
-  ['Number of transactions',String(arr.length)],['Average spending per day',m(ex/days)]]);
- const grp=type=>{let g={};arr.filter(t=>t.type===type).forEach(t=>{let o=g[t.category]||(g[t.category]={v:0,n:0});o.v+=Number(t.amount);o.n++});return Object.entries(g).sort((a,b)=>b[1].v-a[1].v)};
- const catTable=(title,type,total,clr)=>{let rows=grp(type);if(!rows.length){if(type==='expense')table(title,[{h:'Category',w:CW}],[['No expenses in this period.']]);return}
-  table(title,[{h:'Category',w:230},{h:'Transactions',w:90,a:'r'},{h:'Amount',w:110,a:'r'},{h:'% of total',w:CW-430,a:'r'}],
-   rows.map(([id,o])=>[cat(id).name,String(o.n),cell(o.v,clr),(total?Math.round(o.v/total*100):0)+'%']),
-   ['Total',String(rows.reduce((a,[,o])=>a+o.n,0)),m(total),'100%'])};
- catTable('Expenses by category','expense',ex,RD);
- catTable('Income by category','income',inc,GR);
- let bud=state.budgets.map(b=>({b,r:budgetRange(b)})).filter(x=>x.r.start<=end&&x.r.end>=start);
- if(bud.length)table('Budgets in this period',[{h:'Budget',w:105},{h:'Category',w:75},{h:'Period',w:148},{h:'Budget',w:65,a:'r'},{h:'Spent',w:65,a:'r'},{h:'Left',w:65,a:'r'}],
-  bud.map(({b,r})=>{let u=budgetUsed(b,r);return[b.name,b.category?cat(b.category).name:'All',r.start===r.end?r.start:r.start+' to '+r.end,m(b.amount),m(u),cell(b.amount-u,b.amount-u>=0?GR:RD)]}));
- let loans=state.loans.filter(l=>loanLeft(l)>0);
- if(loans.length)table('Open loans (as of today)',[{h:'Person',w:120},{h:'Type',w:90},{h:'Total',w:80,a:'r'},{h:'Paid',w:80,a:'r'},{h:'Remaining',w:80,a:'r'},{h:'Due date',w:73}],
-  loans.map(l=>[l.person,l.kind==='lent'?'Lent (to receive)':'Borrowed (to pay)',m(l.amount),m(loanPaid(l)),cell(loanLeft(l),l.kind==='lent'?GR:RD),l.due||'-']));
- table('Transactions',[{h:'Date',w:62},{h:'Details',w:150},{h:'Category',w:100},{h:'Account',w:80},{h:'Type',w:45},{h:'Amount',w:86,a:'r'}],
-  arr.length?arr.map(t=>[t.date,t.title,t.type==='transfer'?'Transfer':cat(t.category).name,account(t.account),t.type==='income'?'Income':t.type==='expense'?'Expense':'Transfer',
-   t.type==='income'?cell(t.amount,GR):t.type==='expense'?{t:'-'+m(t.amount),c:RD}:m(t.amount)]):[['','No transactions in this period.','','','','']]);
+ R.sections.forEach(s=>table(s.title,s.cols,s.rows,s.tot));
  pages.forEach((p,i)=>{ops=p;rect(M,M-6,CW,0.6,[0.8,0.83,0.87]);txt(M,M-20,'Smart Expense Manager',8,false,[0.45,0.5,0.56]);let s='Page '+(i+1)+' of '+pages.length;txt(W-M-cwid(s,8,false),M-20,s,8,false,[0.45,0.5,0.56])});
  let out='%PDF-1.4\n',offs=[];
  const add=(n,b)=>{offs[n]=out.length;out+=n+' 0 obj\n'+b+'\nendobj\n'};
@@ -168,12 +225,13 @@ function reportPDF(){
 function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 async function clearAll(){if(!confirm('Permanently delete all local expense data? Export a backup first if needed.'))return;state=structuredClone(defaults);await save();refresh()}
 $('voiceBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Voice entry is not supported in this browser. Try a supported browser.');let r=new SR();r.lang='en-US';r.onresult=e=>{let s=e.results[0][0].transcript;$('title').value=s;let n=s.match(/(?:rs\.?|rupees?)\s*([\d,]+(?:\.\d+)?)/i)||s.match(/([\d,]+(?:\.\d+)?)\s*(?:rupees?|lkr)/i);if(n)$('amount').value=n[1].replace(/,/g,'');$('notes').value='Voice note: '+s};r.start()};
-const VER='v4';
+const VER='v5';
 function normalize(s){let d=structuredClone(defaults);s=Object.assign(d,s||{});['transactions','categories','accounts','budgets','goals','recurring','loans'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=structuredClone(defaults[k])});
  if(!s.accounts.length)s.accounts=structuredClone(defaults.accounts);
  let expIds=['food','transport','housing','shopping','health','education','utilities','entertainment','other'];
  s.categories.forEach(c=>{if(!c.kind)c.kind=expIds.includes(c.id)?'expense':'both'});
  if(!s.migrated){INCOME_CATS.forEach(ic=>{if(!s.categories.some(c=>c.id===ic.id))s.categories.push({...ic})});s.migrated=2}
+ if(s.migrated<3){if(s.theme==='dark')s.theme='green';s.migrated=3}
  return s}
 function fillCat(extra){let sel=$('category'),keep=extra||sel.value,k=$('type').value==='income'?'income':'expense';
  let list=state.categories.filter(c=>c.kind==='both'||c.kind===k);
@@ -261,18 +319,16 @@ function paySheet(id){let l=state.loans.find(x=>x.id===id),lent=l.kind==='lent';
 async function savePay(e,id){e.preventDefault();let l=state.loans.find(x=>x.id===id),a=Number($('payAmt').value);if(a>loanLeft(l)+0.001){alert('That is more than the remaining '+money(loanLeft(l))+'.');return false}
  l.payments=l.payments||[];l.payments.push({id:uid(),amount:a,date:$('payDate').value,account:$('payAcc').value,note:$('payNote').value.trim()});await save();closeSheet();refresh();return false}
 /* ---------- storage info, install, share, update ---------- */
-async function renderStorage(){let el=$('storageInfo');if(!el)return;let n=state.transactions.length,bits=[];
- $('lastBackup').innerHTML=state.lastBackup?'Last backup saved: <b>'+new Date(state.lastBackup).toLocaleString()+'</b>':'<span class="negative">No backup saved yet. Please save one.</span>';
- try{if(navigator.storage&&navigator.storage.persisted){let p=await navigator.storage.persisted();bits.push(p?'Storage is marked persistent by this browser.':'Storage is not marked persistent, so the browser could clear it if the phone runs very low on space.')}
- if(navigator.storage&&navigator.storage.estimate){let e=await navigator.storage.estimate();bits.push('Space used: '+(e.usage/1048576).toFixed(2)+' MB.')}}catch(x){}
- el.innerHTML='Saved on this device: '+n+' transaction'+(n===1?'':'s')+', '+state.budgets.length+' budget'+(state.budgets.length===1?'':'s')+', '+state.loans.length+' loan'+(state.loans.length===1?'':'s')+', '+state.categories.length+' categories. '+bits.join(' ')}
+async function renderStorage(){let el=$('storageInfo');if(!el)return;let n=state.transactions.length,u='';
+ $('lastBackup').innerHTML=state.lastBackup?'Last backup: <b>'+new Date(state.lastBackup).toLocaleString()+'</b>':'<span class="negative">No backup yet. Please save one.</span>';
+ try{if(navigator.storage&&navigator.storage.estimate){let e=await navigator.storage.estimate();u=' · '+(e.usage/1048576).toFixed(1)+' MB used'}}catch(x){}
+ el.textContent=n+' transaction'+(n===1?'':'s')+', '+state.budgets.length+' budget'+(state.budgets.length===1?'':'s')+', '+state.loans.length+' loan'+(state.loans.length===1?'':'s')+' saved on this device'+u}
 let deferredInstall;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden')});
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();deferredInstall=null;$('installBtn').classList.add('hidden')};
 function appLink(){return location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'')}
-$('shareLink').textContent=appLink();
 $('shareBtn').onclick=async()=>{let u=appLink();try{if(navigator.share)await navigator.share({title:'Smart Expense Manager',text:'Smart Expense Manager - works offline',url:u});else{await navigator.clipboard.writeText(u);alert('Link copied: '+u)}}catch(e){}};
 $('updBtn').onclick=async()=>{try{let r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
-$('appVer').textContent='App version '+VER;
+$('appVer').textContent='App version '+VER;$('verTag').textContent=VER;
 resetBudgetForm();resetLoanForm();
 
 load();
